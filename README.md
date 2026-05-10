@@ -1,49 +1,81 @@
-## iptables Manager: Manage Your Linux Firewall with Ease
+# iptables Manager
 
-This Python script provides a user-friendly interface to manage iptables, the default firewall software on most Linux distributions. It simplifies firewall configuration by offering an interactive menu for adding, editing, deleting, and listing rules.
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Python 3.6+](https://img.shields.io/badge/python-3.6%2B-blue.svg)](https://www.python.org/downloads/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/lirankor/iptables_manager/pulls)
 
-**Features:**
-
-* **Intuitive Interface:**  Navigate through adding, editing, deleting, and listing rules with a clear menu system.
-* **Simplified Rule Management:** No need to write complex iptables commands directly. Define rules based on IP address, port, comment, and desired action (ACCEPT or DROP).
-* **Input Validation:**  Ensures proper rule creation by validating user input for IP addresses and port ranges.
-
-**Benefits:**
-
-* **User-Friendly:** Makes firewall management accessible even for those unfamiliar with complex iptables commands.
-* **Efficient:** Saves time and effort compared to manually crafting iptables rules.
-* **Organized:** Provides a clear overview of your firewall rules with the `list rules` option.
-
-**Getting Started:**
-
-1. **Clone the Repository:**
-   ```bash
-   git clone [https://github.com/lirankor/iptables-manager.git](https://github.com/lirankor/iptables-manager.git)
-   ```
-
-2. **Install Dependencies: No external dependencies required!**
-3. **Make Executable (Optional):** 
-   ```
-   Bash
-   chmod +x iptables_manager.py
-   ```
-4. **Run the Script:**
-   ```
-   Bash
-   ./iptables_manager.py
-   ```
-
-** Usage: **
-The script presents a menu with options for activating iptables, adding, editing, deleting, and listing rules. Follow the on-screen instructions to manage your firewall effectively.
-
-*** Important Note: ***
-* **Modifying firewall rules can impact your system's security. Use this script with caution and understand the implications of each rule.
-* **For advanced firewall configurations, refer to the official iptables documentation.
-
-**License:**
-This project is licensed under the *GNU General Public License (GPL) v3*. Refer to the LICENSE file for details.
-
-**Contribution:**
-We welcome contributions to improve this script. Feel free to submit pull requests to the GitHub repository.
-
-  
+> A simple, interactive CLI tool for managing iptables firewall rules on Linux — no need to memorize complex commands.
+>
+> ## Why?
+>
+> Managing iptables directly means writing long, error-prone commands. This script wraps the most common operations behind an interactive menu so you can add, edit, delete, and list firewall rules in seconds.
+>
+> ## Features
+>
+> - **Interactive menu** — navigate with numbered options, no flags to remember
+> - - **ACCEPT / DROP rules** — define rules by IP address, port, and comment
+>   - - **Input validation** — catches invalid IPs and port ranges before they reach iptables
+>     - - **List & inspect** — view all INPUT chain rules in a readable format
+>       - - **Zero dependencies** — pure Python, uses only the standard library + system iptables
+>        
+>         - ## Quick Start
+>        
+>         - ```bash
+>           # Clone
+>           git clone https://github.com/lirankor/iptables_manager.git
+>           cd iptables_manager
+>
+>           # Make executable (optional)
+>           chmod +x iptables_manager.py
+>
+>           # Run (requires root for iptables access)
+>           sudo python3 iptables_manager.py
+>           ```
+>
+> ## Requirements
+>
+> - Python 3.6+
+> - - Linux with iptables installed
+>   - - Root / sudo access (iptables requires elevated privileges)
+>    
+>     - ## Usage
+>    
+>     - The script presents a menu:
+>    
+>     - ```
+> 1. Activate iptables
+> 2. 2. Add rule
+>    3. 3. Edit rule
+>       4. 4. Delete rule
+>          5. 5. List rules
+>             6. 6. Exit
+>                7. ```
+>
+>                   Each option guides you through the process interactively. Rules support:
+>                   - **IP filtering** — allow or block specific addresses
+>                   - **Port filtering** — single ports or ranges (e.g., `8080` or `80-443`)
+>                   - **Comments** — annotate rules so you remember why they exist
+>
+>                   ## Project Structure
+>
+>                   ```
+>                   iptables_manager.py      # Main entry point & menu loop
+>                   iptables_actions.py      # Core rule operations (add/edit/delete)
+>                   iptables_activate.py     # iptables activation
+>                   iptables_list_rules.py   # Rule listing & formatting
+>                   iptables_get_rule.py     # Single rule retrieval
+>                   iptables_validation.py   # IP & port validation
+>                   iptables_strings.py      # UI strings & messages
+>                   ```
+>
+>                   ## Contributing
+>
+>                   Contributions are welcome! Feel free to open issues or submit pull requests.
+>
+>                   ## License
+>
+>                   [GPL-3.0](LICENSE)
+>
+>                   ## Author
+>
+>                   Built by [Liran Koren](https://liko.dev)
